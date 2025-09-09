@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EventBuddy - Create Event</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+      background-size: 400% 400%;
+      animation: gradientBG 18s ease infinite;
+      color: #e0e0e0;
+    }
+
+    @keyframes gradientBG {
+      0%,100% { background-position: 0% 50%; }
+      50%     { background-position: 100% 50%; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+      border-radius: 22px;
+      box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.4), 
+                  0 1.5px 4.5px rgba(0,0,0,0.1);
+      background: rgba(30, 30, 46, 0.7);
+      backdrop-filter: blur(30px) saturate(135%);
+      -webkit-backdrop-filter: blur(30px) saturate(135%);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      margin: 48px 0 24px 0;
+      animation: floatIn 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes floatIn {
+      0%   { transform: translateY(64px) scale(0.97); opacity: 0; }
+      100% { transform: translateY(0) scale(1);       opacity: 1; }
+    }
+
+    header {
+      background: rgba(22, 22, 36, 0.95);
+      color: #e0e0e0;
+      padding: 32px 25px 20px 25px;
+      border-bottom: 1.5px solid rgba(255,255,255,0.07);
+    }
+
+    header h1 {
+      font-weight: 700;
+      font-size: 2.2rem;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+      color: #a78bfa;
+      text-shadow: 0 2px 16px rgba(167, 139, 250, 0.15);
+    }
+
+    header p {
+      font-size: 1.15rem;
+      opacity: 0.83;
+      letter-spacing: 0.05em;
+      color: #b4b4cc;
+    }
+
+    .form-container {
+      padding: 38px;
+      background: rgba(30, 30, 46, 0.5);
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      color: #a78bfa;
+      margin: 32px 0 16px 0;
+      font-weight: 600;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 500;
+      color: #d4d4d8;
+      letter-spacing: 0.5px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      border-radius: 9px;
+      font-size: 15.5px;
+      background: rgba(22, 22, 36, 0.8);
+      color: #e0e0e0;
+      transition: border-color 0.25s, box-shadow 0.32s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #71717a;
+    }
+
+    textarea { 
+      min-height: 115px; 
+      resize: vertical; 
+    }
+
+    .input-hint {
+      color: #71717a;
+      font-size: 14px;
+      margin-top: 3px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 21px;
+    }
+
+    .image-upload {
+      border: 2px dashed rgba(139, 92, 246, 0.4);
+      border-radius: 12px;
+      padding: 30px 24px;
+      text-align: center;
+      background: rgba(22, 22, 36, 0.5);
+      cursor: pointer;
+      transition: box-shadow 0.22s, border-color 0.22s;
+      margin-bottom: 10px;
+    }
+
+    .image-upload:hover {
+      border-color: #8b5cf6;
+      box-shadow: 0 6px 26px 0 rgba(139, 92, 246, 0.15);
+      background: rgba(22, 22, 36, 0.7);
+    }
+
+    .upload-icon {
+      font-size: 48px;
+      color: #8b5cf6;
+      margin-bottom: 14px;
+      animation: uploadPulse 1.2s infinite alternate;
+    }
+
+    @keyframes uploadPulse {
+      0%   { transform: scale(1); }
+      100% { transform: scale(1.15); }
+    }
+
+    .image-preview {
+      margin-top: 18px;
+      max-width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      display: none;
+      box-shadow: 0 2px 13px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    .image-preview img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .btn-create {
+      background: linear-gradient(90deg, #7c3aed 0%, #8b5cf6 100%);
+      color: #fff;
+      border: none;
+      padding: 17px 46px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: block;
+      margin: 38px auto 11px auto;
+      transition: transform 0.18s, box-shadow 0.18s;
+      box-shadow: 0 4px 18px rgba(139, 92, 246, 0.25);
+    }
+
+    .btn-create:hover {
+      transform: translateY(-2px) scale(1.024);
+      box-shadow: 0 8px 25px rgba(139, 92, 246, 0.35);
+    }
+
+    .btn-create:active { transform: scale(1); }
+
+    footer {
+      margin-top: 35px;
+      color: #a1a1aa;
+      text-align: center;
+      font-size: 15px;
+      opacity: 0.90;
+      word-spacing: 1.5px;
+    }
+
+    @media (max-width: 600px) {
+      .details-grid { grid-template-columns: 1fr; }
+      .container     { border-radius: 10px; }
+      .form-container{ padding: 15px; }
+      header         { padding: 20px 7px 16px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Create a New Event</h1>
+      <p>Fill out the details below to publish your event to the EventBuddy community.</p>
+    </header>
+
+    <div class="form-container">
+      <form id="event-form">
+        
+        <h2 class="section-title">Event Title</h2>
+        <div class="form-group">
+          <label for="event-title"></label>
+          <input type="text" id="event-title" placeholder="e.g., Annual Tech Expo, Campus Music Festival" required>
+        </div>
+
+        <h2 class="section-title">Event Description</h2>
+        <div class="form-group">
+          <label for="event-description"></label>
+          <textarea id="event-description" placeholder="Provide a detailed description of your event, including agenda, speakers, and any special instructions." required></textarea>
+        </div>
+
+        <h2 class="section-title">Event Details</h2>
+        <div class="details-grid">
+          <div class="form-group">
+            <label for="event-date">Date</label>
+            <input type="date" id="event-date" required>
+          </div>
+          <div class="form-group">
+            <label for="event-time">Time</label>
+            <input type="time" id="event-time" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="event-location">Location</label>
+          <input type="text" id="event-location" placeholder="e.g., University Auditorium, Student Union Hall 205" required>
+        </div>
+
+        <div class="form-group">
+          <label for="event-category">Event Category</label>
+          <select id="event-category" required>
+            <option value="">Select a category</option>
+            <option value="academic">Academic</option>
+            <option value="sports">Sports</option>
+            <option value="cultural">Cultural</option>
+            <option value="social">Social</option>
+            <option value="tech">Technology</option>
+            <option value="workshop">Workshop</option>
+          </select>
+        </div>
+
+        <h2 class="section-title">Event Image</h2>
+        <div class="form-group">
+          <div class="image-upload" id="image-upload-area">
+            <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+            <p>Click to upload an event image</p>
+            <p class="input-hint">JPG, PNG or GIF - Max 5MB</p>
+            <input type="file" id="event-image" accept="image/*" style="display: none;">
+          </div>
+          <div class="image-preview" id="image-preview">
+            <img src="" alt="Event image preview">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-create">
+          <i class="fas fa-plus-circle"></i> Create Event
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2023 EventBuddy - Campus Event Management System</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('event-form');
+      const imageUploadArea = document.getElementById('image-upload-area');
+      const imageInput = document.getElementById('event-image');
+      const imagePreview = document.getElementById('image-preview');
+
+      // Prevent past date selection
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('event-date').setAttribute('min', today);
+
+      // Open file picker
+      imageUploadArea.addEventListener('click', function() {
+        imageInput.click();
+      });
+
+      // Preview uploaded image
+      imageInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.addEventListener('load', function() {
+            imagePreview.style.display = 'block';
+            imagePreview.querySelector('img').setAttribute('src', reader.result);
+          });
+          reader.readAsDataURL(file);
+        }
+      });
+
+      // Drag and drop upload
+      imageUploadArea.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        this.style.borderColor = '#8b5cf6';
+        this.style.background = 'rgba(22, 22, 36, 0.9)';
+      });
+
+      imageUploadArea.addEventListener('dragleave', function() {
+        this.style.borderColor = 'rgba(139, 92, 246, 0.4)';
+        this.style.background = 'rgba(22, 22, 36, 0.5)';
+      });
+
+      imageUploadArea.addEventListener('drop', function(e) {
+        e.preventDefault();
+        this.style.borderColor = 'rgba(139, 92, 246, 0.4)';
+        this.style.background = 'rgba(22, 22, 36, 0.5)';
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.match('image.*')) {
+          imageInput.files = e.dataTransfer.files;
+          const reader = new FileReader();
+          reader.addEventListener('load', function() {
+            imagePreview.style.display = 'block';
+            imagePreview.querySelector('img').setAttribute('src', reader.result);
+          });
+          reader.readAsDataURL(file);
+        }
+      });
+
+      // Form submission
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const title = document.getElementById('event-title').value;
+        const description = document.getElementById('event-description').value;
+        const date = document.getElementById('event-date').value;
+        const time = document.getElementById('event-time').value;
+        const location = document.getElementById('event-location').value;
+        const category = document.getElementById('event-category').value;
+
+        if (!title || !description || !date || !time || !location || !category) {
+          alert('Please fill in all required fields.');
+          return;
+        }
+
+        const eventData = {
+          title,
+          description,
+          date,
+          time,
+          location,
+          category,
+          image: imageInput.files[0] ? imageInput.files[0].name : null
+        };
+
+        console.log('Event created:', eventData);
+        alert('Event created successfully!');
+
+        form.reset();
+        imagePreview.style.display = 'none';
+      });
+    });
+  </script>
+</body>
+</html>

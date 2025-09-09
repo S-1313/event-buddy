@@ -1,0 +1,167 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #000; /* black background everywhere */
+  color: #fff; /* white text */
+  line-height: 1.6;
+  
+  min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #000;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #ffffff; /* bluish logo text */
+}
+
+.navbar nav a {
+  margin: 0 1rem;
+  text-decoration: none;
+  color: #fff;
+}
+
+.login-btn {
+  background: #111;
+  border: 1px solid #fff;
+  padding: 0.4rem 1rem;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+  position:relative;
+  height: 500px;
+  
+  background: url(/pictures/a-vibrant-night-festival-scene-with-a-large-outdoo.png) bottom/cover no-repeat;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5); /* dark overlay */
+}
+
+.hero-content {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.tagline {
+  margin-top: 0.5rem;
+  color: #ccc;
+}
+
+/* Event Overview */
+.event-overview {
+  padding: 2rem;
+}
+
+.event-overview h2, 
+.event-overview h3 {
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.overview-grid div {
+  background: #111;
+  padding: 1rem;
+  border-radius: 6px;
+}
+
+.overview-grid span {
+  color: #fbbf24; /* yellowish for headings */
+  font-weight: bold;
+}
+
+ul {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+}
+
+.rsvp-btn {
+  margin-top: 1rem;
+  padding: 0.7rem 1.5rem;
+  background: #7c3aed;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Discussion */
+.discussion {
+  padding: 2rem;
+  background: #0d0d0d;
+}
+
+.comment-box {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.comment-box input {
+  flex: 1;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 6px;
+}
+
+.comment-box button {
+  padding: 0.5rem 1rem;
+  background: #7c3aed;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+.comment {
+  background: #111;
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: #000;
+  margin-top: 2rem;
+}
+
+footer a {
+  color: #7c3aed;
+  text-decoration: none;
+}
